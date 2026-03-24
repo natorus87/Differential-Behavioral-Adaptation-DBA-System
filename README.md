@@ -159,7 +159,11 @@ GET    /users/{user_id}/memory/history
 - **Distiller safety prompt**: Hardcoded constant injected into every distillation call.
 - **Scope isolation**: User-scoped rules are injected only for the matching `user_id`. Promotion to global requires N distinct users contributing similar rules.
 - **No fact injection into rules**: Rules may not contain URLs, credentials, or PII (validator rejects; safety gate blocks exfiltration patterns).
-162: 
-163: ## Acknowledgment
-164: 
-165: This system was developed with the help of **[Claude](https://claude.ai)** by Anthropic — as a coding assistant, architecture partner, and author of large parts of the code.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgment
+
+This system was developed with the help of **[Claude](https://claude.ai)** by Anthropic — as a coding assistant, architecture partner, and author of large parts of the code.
