@@ -1,0 +1,46 @@
+services:
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: dba-chromadb
+    volumes:
+      - chroma_data:/chroma/chroma
+    ports:
+      - "8001:8000"
+    environment:
+      - ANONYMIZED_TELEMETRY=false
+    restart: unless-stopped
+
+  dba-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: dba-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+      - LLM_BASE_URL=${LLM_BASE_URL:-http://10.11.12.6:1234/v1}
+      - LLM_MODEL=${LLM_MODEL:-openai/gpt-oss-20b}
+      - DISTILLER_MODEL=${DISTILLER_MODEL:-openai/gpt-oss-20b}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-nomic-embed-text-v1.5}
+      - DBA_DB_PATH=/app/data/dba_metadata.db
+    depends_on:
+      - chromadb
+    restart: unless-stopped
+
+  dba-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: dba-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - dba-backend
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
